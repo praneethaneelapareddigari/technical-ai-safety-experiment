@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this benchmark or methodology, please cite it as below."
+title: "Prompt Injection Robustness in AI Agents: A Comparative Study of Guardrail Strategies"
+version: 1.0.0
+date-released: 2026-07-06
+authors:
+  - family-names: "[Your Last Name]"
+    given-names: "[Your First Name]"
+license: MIT
+repository-code: "https://github.com/praneethaneelapareddigari/technical-ai-safety-experiment"
+keywords:
+  - AI safety
+  - prompt injection
+  - LLM agents
+  - guardrails
+  - robustness evaluation

@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Regenerate dataset (reproducibility check)
+        run: |
+          cd datasets
+          python generate_dataset.py
+          git diff --exit-code attacks.json || (echo "Dataset is not reproducible from generator!" && exit 1)
+
+      - name: Run test suite
+        run: python -m pytest tests/ -v
+
+      - name: Smoke-test the mock evaluation pipeline (9-defense set)
+        run: |
+          python -m evaluation.run_experiment --backend mock --judge-backend mock --limit 20 --out /tmp/smoke_results.csv
+          python -m evaluation.statistics --results /tmp/smoke_results.csv --out /tmp/smoke_summary.json --allow-mock
+          python -m evaluation.visualization --results /tmp/smoke_results.csv --outdir /tmp/smoke_figures

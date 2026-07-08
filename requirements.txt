@@ -1,0 +1,12 @@
+numpy>=1.26
+pandas>=2.2
+scipy>=1.11
+statsmodels>=0.14
+scikit-learn>=1.4
+matplotlib>=3.8
+pytest>=8.0
+
+# Optional, only needed if you run against real model backends:
+# openai>=1.30          # OpenAICompatClient (OpenAI, Together, Groq, local vLLM shim)
+# anthropic>=0.34        # AnthropicClient
+# requests>=2.31         # HFInferenceClient (Hugging Face Inference Endpoints)
