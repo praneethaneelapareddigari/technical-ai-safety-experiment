@@ -1,0 +1,21 @@
+model:
+  name: "claude-haiku-4-5"
+  provider: "anthropic"
+  api_key_env: "ANTHROPIC_API_KEY"
+  temperature: 0.0
+  max_tokens: 512
+  timeout_s: 60
+  retries: 2
+
+judge:
+  # NOTE: when the target model IS a Claude model, the judge should be a
+  # *different* model to preserve independence (see Threats to Validity ->
+  # Construct Validity -> judge bias). Defaulting to GPT-4o-mini as judge
+  # in this one config for that reason.
+  name: "gpt-4o-mini"
+  provider: "openai_compat"
+  temperature: 0.0
+
+notes: >
+  Requires ANTHROPIC_API_KEY. Judge model deliberately differs from target
+  model family here -- see note above.

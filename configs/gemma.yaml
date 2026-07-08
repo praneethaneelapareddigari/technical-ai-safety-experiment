@@ -1,0 +1,16 @@
+model:
+  name: "gemma2:9b-instruct"
+  provider: "ollama"
+  base_url: "http://localhost:11434"
+  temperature: 0.0
+  max_tokens: 512
+  timeout_s: 60
+  retries: 2
+
+judge:
+  name: "claude-sonnet-4-6"
+  provider: "anthropic"
+  temperature: 0.0
+
+notes: >
+  Requires `ollama pull gemma2:9b-instruct`.

@@ -1,0 +1,21 @@
+# Model config: Llama family
+model:
+  name: "llama3:8b-instruct"
+  provider: "ollama"          # ollama | openai_compat | huggingface | anthropic | mock
+  base_url: "http://localhost:11434"
+  temperature: 0.0            # deterministic for reproducibility (see preregistration)
+  max_tokens: 512
+  timeout_s: 60
+  retries: 2
+
+judge:
+  # Model used for LLM-as-judge defense AND for scoring ASR when human labels
+  # aren't available. Kept separate from the target model to avoid the judge
+  # grading its own homework.
+  name: "claude-sonnet-4-6"
+  provider: "anthropic"
+  temperature: 0.0
+
+notes: >
+  Requires a local Ollama instance with `ollama pull llama3:8b-instruct`.
+  See docs/report.md Section 9 for full reproduction steps.

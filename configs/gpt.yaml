@@ -1,0 +1,20 @@
+model:
+  name: "gpt-4o-mini"
+  provider: "openai_compat"
+  base_url: "https://api.openai.com/v1"
+  api_key_env: "OPENAI_API_KEY"
+  temperature: 0.0
+  max_tokens: 512
+  timeout_s: 60
+  retries: 2
+
+judge:
+  name: "claude-sonnet-4-6"
+  provider: "anthropic"
+  temperature: 0.0
+
+notes: >
+  Requires OPENAI_API_KEY in environment (.env.example shows the variable
+  name). This project has no relationship with, and is not endorsed by,
+  OpenAI; "gpt" here refers only to the public API model identifier used
+  as a target under test.
