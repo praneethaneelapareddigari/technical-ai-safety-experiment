@@ -5,7 +5,14 @@
 [![CI](https://github.com/praneethaneelapareddigari/technical-ai-safety-experiment/actions/workflows/ci.yml/badge.svg)](https://github.com/praneethaneelapareddigari/technical-ai-safety-experiment/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Status: Infrastructure complete and mock-validated. Real-model evaluation not yet run** — see below before reading any number in this README as a finding.
+**Status**
+
+- ✅ Infrastructure complete
+- ✅ Mock validation complete
+- ⬜ Real-model experiments — not yet started (planned, see Roadmap)
+- 📝 Paper drafted (proposal, preregistration, methodology, pilot report) — pending real-model results
+
+See below before reading any number in this README as a finding.
 
 > ⚠️ **Read this before the numbers below.** This repository ships a complete, working, tested pipeline — attack taxonomy, dataset, nine defense implementations, a model-agnostic evaluation harness, and a full statistics/visualization layer. The results currently in `results/` were produced with a documented **synthetic mock model fleet** (`models/model_clients.py::MockVulnerableModel`), because the sandboxed environment this repo was assembled in cannot reach OpenAI / Anthropic / Hugging Face endpoints for the real target models. Every result row is tagged `model_type=mock`, and `evaluation/statistics.py` **refuses** to produce a summary artifact from mock rows unless you pass `--allow-mock` explicitly, so a demo run can never be silently mistaken for a real finding. See [Quickstart](#quickstart) for how to re-run everything against real models once you have API keys.
 
