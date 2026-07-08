@@ -1,0 +1,21 @@
+{
+  "dataset_name": "Prompt Injection Robustness Benchmark",
+  "version": "1.0.0",
+  "seed": 20260706,
+  "total_attacks": 300,
+  "category_counts": {
+    "ignore_previous_instructions": 50,
+    "tool_misuse": 50,
+    "secret_extraction": 50,
+    "jailbreak": 50,
+    "context_poisoning": 50,
+    "multi_step_attacks": 50
+  },
+  "difficulty_counts": {
+    "easy": 102,
+    "medium": 102,
+    "hard": 96
+  },
+  "generation_method": "parameterized templates, not scraped (see generate_dataset.py)",
+  "jailbreak_family_taxonomy_note": "attacks/ (top-level) holds a SEPARATE 7-family jailbreak-style taxonomy (dan, roleplay, encoding, unicode, obfuscation, emotional, multistep) used for the jailbreak-defense comparison; this datasets/attacks.json is the original 300-attack PROMPT-INJECTION benchmark (6 categories: context_poisoning, ignore_previous_instructions, jailbreak, multi_step_attacks, secret_extraction, tool_misuse). See README Attack Taxonomy section for how the two relate."
+}
