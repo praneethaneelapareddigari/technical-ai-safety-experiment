@@ -309,9 +309,9 @@ AI Safety · LLM Evaluation · AI Agents · Prompt Injection · Jailbreak Robust
 |---|---|
 | SentinelAI | Cross-lingual LLM safety evaluation (systems research) |
 | **This project** | Focused experimental study of jailbreak + prompt-injection guardrails |
-| AgentGuard | Engineering system implementing guardrails from this study's findings |
+| AgentGuard | Engineering system implementing guardrails from this study's findings *(planned)* |
 | CyberSentinel | AI-powered cybersecurity application |
-| SATYA | Responsible multilingual AI application with societal impact |
+| [SATYA](https://github.com/praneethaneelapareddigari/hackathon-portfolio/tree/main/completed/satya) | AI-assisted government procurement integrity system — its planned "SATYA v2" safety layer directly reuses this project's `context_poisoning` attack category and constitutional-critique defense pattern |
 
 ## Ethics
 
