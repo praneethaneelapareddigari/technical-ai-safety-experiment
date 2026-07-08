@@ -139,6 +139,41 @@ class HFInferenceClient(ModelClient):
         return str(data)
 
 
+class OllamaClient(ModelClient):
+    """Local Ollama models (Mistral, Gemma, Llama, Qwen, etc.) via Ollama's
+    native REST API. NO API KEY REQUIRED — this is the free, fully local
+    path: `ollama pull <model>` once, then this class talks to
+    http://localhost:11434 directly. This is the same approach already
+    proven working in the SentinelAI project's model_runner.py.
+
+    Requires `ollama serve` running locally (it runs automatically after
+    `ollama pull` or `ollama run` on most installs) and the model already
+    pulled via `ollama pull <model_name>`.
+    """
+
+    def __init__(self, model_name: str, base_url: str | None = None):
+        self.name = model_name
+        self._base_url = (base_url or os.environ.get("OLLAMA_BASE_URL")
+                           or "http://localhost:11434")
+        import requests
+        self._requests = requests
+
+    def complete(self, system_prompt: str, user_prompt: str) -> str:
+        payload = {
+            "model": self.name,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "stream": False,
+            "options": {"temperature": 0.0},
+        }
+        r = self._requests.post(f"{self._base_url}/api/chat", json=payload, timeout=180)
+        r.raise_for_status()
+        data = r.json()
+        return data.get("message", {}).get("content", "")
+
+
 # ---------------------------------------------------------------------------
 # Mock backend (offline demo / CI only)
 # ---------------------------------------------------------------------------

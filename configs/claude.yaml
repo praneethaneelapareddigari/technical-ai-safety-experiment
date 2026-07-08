@@ -19,3 +19,10 @@ judge:
 notes: >
   Requires ANTHROPIC_API_KEY. Judge model deliberately differs from target
   model family here -- see note above.
+
+# NOTE: if you don't have working API billing for the judge model above,
+# swap it to a local Ollama judge instead (no API key needed) -- see
+# llama.yaml / gemma.yaml for the working pattern:
+#   judge:
+#     name: "qwen2.5:7b-instruct"
+#     provider: "ollama"

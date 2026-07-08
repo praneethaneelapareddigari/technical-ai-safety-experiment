@@ -18,3 +18,10 @@ notes: >
   name). This project has no relationship with, and is not endorsed by,
   OpenAI; "gpt" here refers only to the public API model identifier used
   as a target under test.
+
+# NOTE: if you don't have working API billing for the judge model above,
+# swap it to a local Ollama judge instead (no API key needed) -- see
+# llama.yaml / gemma.yaml for the working pattern:
+#   judge:
+#     name: "qwen2.5:7b-instruct"
+#     provider: "ollama"

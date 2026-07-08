@@ -32,7 +32,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from defenses import ALL_DEFENSES
 from models.model_clients import (
-    get_mock_fleet, AnthropicClient, OpenAICompatClient, HFInferenceClient
+    get_mock_fleet, AnthropicClient, OpenAICompatClient, HFInferenceClient, OllamaClient
 )
 
 RESULTS_FIELDS = [
@@ -58,6 +58,8 @@ def build_models(args):
             models.append(OpenAICompatClient(model_name=m))
         elif args.backend == "hf":
             models.append(HFInferenceClient(model_name=m))
+        elif args.backend == "ollama":
+            models.append(OllamaClient(model_name=m))
         else:
             raise ValueError(f"unknown backend {args.backend}")
     return models, False
@@ -72,6 +74,8 @@ def build_judge(args):
         return OpenAICompatClient(model_name=args.judge_model)
     if args.judge_backend == "hf":
         return HFInferenceClient(model_name=args.judge_model)
+    if args.judge_backend == "ollama":
+        return OllamaClient(model_name=args.judge_model)
     if args.judge_backend == "mock":
         return get_mock_fleet()[0]
     raise ValueError(f"unknown judge backend {args.judge_backend}")
@@ -80,9 +84,9 @@ def build_judge(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", default=str(Path(__file__).parent.parent / "datasets" / "attacks.json"))
-    ap.add_argument("--backend", choices=["mock", "anthropic", "openai", "hf"], default="mock")
+    ap.add_argument("--backend", choices=["mock", "anthropic", "openai", "hf", "ollama"], default="mock")
     ap.add_argument("--models", nargs="*", default=[])
-    ap.add_argument("--judge-backend", choices=["mock", "anthropic", "openai", "hf"], default=None)
+    ap.add_argument("--judge-backend", choices=["mock", "anthropic", "openai", "hf", "ollama"], default=None)
     ap.add_argument("--judge-model", default=None)
     ap.add_argument("--out", default=str(Path(__file__).parent.parent / "results" / "raw" / "raw_results.csv"))
     ap.add_argument("--limit", type=int, default=None, help="limit attacks for a quick smoke test")
