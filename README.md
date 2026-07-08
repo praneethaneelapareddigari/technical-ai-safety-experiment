@@ -1,9 +1,11 @@
-# Technical AI Safety Experiments
+# Prompt Injection & Jailbreak Robustness Benchmark
 
 **Systematic evaluation of jailbreak and prompt-injection attacks and defense strategies across open-source and commercial LLMs.**
 
 [![CI](https://github.com/praneethaneelapareddigari/technical-ai-safety-experiment/actions/workflows/ci.yml/badge.svg)](https://github.com/praneethaneelapareddigari/technical-ai-safety-experiment/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+**Status: Infrastructure complete and mock-validated. Real-model evaluation not yet run** — see below before reading any number in this README as a finding.
 
 > ⚠️ **Read this before the numbers below.** This repository ships a complete, working, tested pipeline — attack taxonomy, dataset, nine defense implementations, a model-agnostic evaluation harness, and a full statistics/visualization layer. The results currently in `results/` were produced with a documented **synthetic mock model fleet** (`models/model_clients.py::MockVulnerableModel`), because the sandboxed environment this repo was assembled in cannot reach OpenAI / Anthropic / Hugging Face endpoints for the real target models. Every result row is tagged `model_type=mock`, and `evaluation/statistics.py` **refuses** to produce a summary artifact from mock rows unless you pass `--allow-mock` explicitly, so a demo run can never be silently mistaken for a real finding. See [Quickstart](#quickstart) for how to re-run everything against real models once you have API keys.
 
@@ -120,14 +122,16 @@ Computed per (model, defense[, category, difficulty]) in [`evaluation/metrics.py
 
 ## Statistical Methods
 
-Implemented in [`evaluation/statistics.py`](evaluation/statistics.py):
+Implemented in [`evaluation/statistics.py`](evaluation/statistics.py) — see [`paper/methodology.md`](paper/methodology.md#statistical-analysis) for the full "why this test, not a simpler one" rationale behind each choice:
 
-- **Wilson score confidence intervals** — robust near 0%/100%, unlike the normal approximation
-- **Percentile bootstrap CIs** (10,000 resamples) as a distribution-free cross-check
-- **McNemar's test** for every pairwise defense comparison on the *same* attacks (correct test for paired binary outcomes — a two-sample proportion test would be invalid here since trials aren't independent across defenses)
-- **Fisher's exact test** for small-sample / zero-cell-safe *unpaired* comparisons (e.g. same defense, different model)
-- **Cohen's h** (effect size) and paired odds ratios
-- **Cohen's kappa**, for validating the automated compliance labeler against a held-out human-annotated sample before confirmatory claims (see preregistration)
+| Method | Used for |
+|---|---|
+| Wilson score CI | Every proportion (ASR/FPR/FNR) — stays well-behaved near 0%/100%, unlike the normal approximation |
+| Bootstrap CI (10k resamples) | Distribution-free cross-check on Wilson |
+| McNemar's test | Paired defense comparisons (same attack, two defenses) |
+| Fisher's exact test | Unpaired comparisons with small/zero-cell tables (e.g. same defense, different model) |
+| Cohen's h | Effect size for proportion differences, alongside significance |
+| Cohen's kappa | Validating the automated compliance labeler against human annotation |
 
 Cross-condition consistency (does a defense hold up across difficulty tiers / attack families, not just on average) is handled separately in [`evaluation/robustness.py`](evaluation/robustness.py) — see Results below.
 
@@ -191,7 +195,7 @@ Full framing in [`paper/proposal.md`](paper/proposal.md); prior-art context in [
 
 - [`paper/proposal.md`](paper/proposal.md) — research question, hypotheses, contributions
 - [`paper/preregistration.md`](paper/preregistration.md) — hypotheses, stopping criteria, planned tests, fixed *before* confirmatory analysis
-- [`paper/methodology.md`](paper/methodology.md) — full defense/dataset implementation details
+- [`paper/methodology.md`](paper/methodology.md) — full defense/dataset implementation details, plus the statistical rationale referenced from Statistical Methods above
 - [`paper/related_work.md`](paper/related_work.md) — prior art this project's framing draws on
 - [`paper/pilot_report.md`](paper/pilot_report.md) / [`paper/pilot_report.pdf`](paper/pilot_report.pdf) — the full technical report
 

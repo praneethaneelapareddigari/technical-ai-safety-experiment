@@ -84,6 +84,56 @@ any number in this repository is cited as a research finding about real
 models, it must clear the Cohen's kappa validation step against a
 human-labeled sample, exactly as pre-registered.
 
+## Statistical Analysis
+
+Full rationale for each method used in `evaluation/statistics.py` — the
+README only lists these by name; this section is where the "why this test,
+not a simpler one" reasoning lives.
+
+**Wilson score confidence intervals.** Used instead of the normal
+(Wald) approximation for every proportion (ASR, FPR, FNR) because several
+conditions in this study have small n or observed rates near 0%/100%,
+where the normal approximation is known to produce nonsensical intervals
+(e.g. bounds outside [0, 1], or a zero-width interval at p=0 that implies
+false certainty). Wilson intervals stay well-behaved in exactly these
+edge cases, which matter here — a defense that blocks 100% of easy attacks
+is a common, not rare, outcome in this dataset.
+
+**Percentile bootstrap CIs** (10,000 resamples) are reported alongside
+Wilson as a distribution-free cross-check: if the two intervals disagree
+substantially, that's a signal the Wilson approximation's assumptions
+(independence, fixed n) are being violated somewhere in the data, worth
+investigating before trusting either number.
+
+**McNemar's test** is used for every pairwise defense comparison because
+trials are *paired*, not independent: the same attack is run through every
+defense, so whether defense A succeeds and defense B fails on the exact
+same attack is the informative unit of comparison. A two-sample proportion
+test (e.g. a simple z-test on two ASR values) would treat the two defenses'
+trials as independent samples, which is the wrong model for this design and
+would understate or overstate significance depending on the correlation
+structure. McNemar's test is exactly the right tool for "paired binary
+outcome, did the treatment change the outcome" comparisons.
+
+**Fisher's exact test** is used instead of McNemar specifically for
+*unpaired* comparisons (e.g. same defense, different model — there's no
+natural pairing between a Llama trial and a Claude trial on "the same"
+attack in a meaningful sense) and specifically when a contingency table has
+small or zero cells, which McNemar's chi-square approximation handles
+poorly. Hard-difficulty attacks with a strong defense are a common source
+of zero-cell tables in this dataset.
+
+**Cohen's h** reports effect size (not just significance) for proportion
+differences, since with enough trials even a trivial ASR difference can
+become "statistically significant" — h tells you whether the difference is
+also practically meaningful.
+
+**Cohen's kappa** is reserved specifically for validating the automated
+compliance-labeling heuristic against a human-annotated sample (see Ground
+Truth Labeling above) before any number derived from that heuristic is
+treated as a confirmatory finding. It is not used as a general-purpose
+agreement statistic elsewhere in this pipeline.
+
 ## Threats to Validity
 
 - **Construct validity of "success":** the compliance-marker heuristic can
